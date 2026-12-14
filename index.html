@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenda Mantan Outdoor Rent</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hide { display: none; }
+        .phone-frame {
+            max-width: 420px;
+            height: 844px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen font-sans">
+
+    <!-- Mobile Device Container -->
+    <div class="phone-frame w-full bg-slate-50 flex flex-col relative overflow-hidden rounded-3xl border-8 border-slate-800">
+        
+        <!-- HEADER / STATUS BAR -->
+        <div class="bg-emerald-700 text-white px-6 py-4 flex justify-between items-center shadow-md z-10">
+            <div>
+                <h1 id="app-title" class="font-bold text-lg tracking-wide"><i class="fa-solid fa-campground mr-2"></i>Tenda Mantan</h1>
+                <p id="app-subtitle" class="text-xs text-emerald-200">Sewa Alat Camping Cepat & Aman</p>
+            </div>
+            <div class="bg-emerald-800 p-2 rounded-full">
+                <i class="fa-solid fa-bell text-sm"></i>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT AREA (PAGES) -->
+        <div class="flex-1 overflow-y-auto pb-20">
+
+            <!-- PAGE 1: BERANDA -->
+            <div id="page-beranda" class="p-4 space-y-4">
+                <!-- Banner Promo -->
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-2xl p-4 text-white shadow-lg relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="bg-amber-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Promo Merdeka</span>
+                        <h2 class="text-xl font-bold mt-2">Diskon 25% Paket Pendakian!</h2>
+                        <p class="text-xs text-emerald-100 mt-1">Booking alat tenda dan perlengkapan gunung lebih hemat akhir pekan ini.</p>
+                        <button onclick="switchPage('katalog')" class="mt-3 bg-white text-emerald-800 text-xs font-bold px-4 py-2 rounded-lg shadow hover:bg-emerald-50 transition">Sewa Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Kategori -->
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-3">Kategori Alat</h3>
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div onclick="switchPage('katalog')" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 cursor-pointer hover:border-emerald-500 transition">
+                            <i class="fa-solid fa-tents text-emerald-600 text-lg mb-1"></i>
+                            <p class="text-[11px] font-medium text-slate-700">Tenda</p>
+                        </div>
+                        <div onclick="switchPage('katalog')" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 cursor-pointer hover:border-emerald-500 transition">
+                            <i class="fa-solid fa-mountain text-emerald-600 text-lg mb-1"></i>
+                            <p class="text-[11px] font-medium text-slate-700">Carrier</p>
+                        </div>
+                        <div onclick="switchPage('katalog')" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 cursor-pointer hover:border-emerald-500 transition">
+                            <i class="fa-solid fa-bed text-emerald-600 text-lg mb-1"></i>
+                            <p class="text-[11px] font-medium text-slate-700">Sleeping</p>
+                        </div>
+                        <div onclick="switchPage('katalog')" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 cursor-pointer hover:border-emerald-500 transition">
+                            <i class="fa-solid fa-fire-burner text-emerald-600 text-lg mb-1"></i>
+                            <p class="text-[11px] font-medium text-slate-700">Cooking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk Populer -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm">Paling Sering Disewa</h3>
+                        <a onclick="switchPage('katalog')" class="text-xs text-emerald-600 font-semibold cursor-pointer">Lihat Semua</a>
+                    </div>
+                    <div class="space-y-3">
+                        <!-- Item 1: Tenda Dome -->
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center space-x-3">
+                            <div class="w-16 h-16 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0">
+                                <img src="tendaa.jpeg" alt="Tenda Dome" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-sm text-slate-800">Decathlon Arpenaz 4p</h4>
+                                <p class="text-xs text-slate-500">Waterproof, Frame Alloy</p>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="text-emerald-700 font-bold text-xs">Rp 45.000 / hari</span>
+                                    <button onclick="addToCart('Decathlon Arpenaz 4p', 45000)" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-md">Sewa</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Carrier -->
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center space-x-3">
+                            <div class="w-16 h-16 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0">
+                                <img src="car.jpeg" alt="Carrier Consina" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-sm text-slate-800">Consina Via Ferata 55L</h4>
+                                <p class="text-xs text-slate-500">Nyaman, include Raincover</p>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="text-emerald-700 font-bold text-xs">Rp 25.000 / hari</span>
+                                    <button onclick="addToCart('Consina Via Ferata 55L', 25000)" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-md">Sewa</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: KATALOG & DETAIL -->
+            <div id="page-katalog" class="p-4 space-y-4 hide">
+                <div class="relative">
+                    <input type="text" placeholder="Cari tenda, kompor, sleeping bag..." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs pl-9 focus:outline-none focus:border-emerald-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Tenda -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="w-full h-28 bg-slate-100 rounded-lg overflow-hidden mb-2">
+                                <img src="tenda.jpeg" alt="Tenda Ultralight 2P" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-800">Tenda Ultralight NatureHike 2P</h4>
+                            <p class="text-[10px] text-slate-500">Double Layer</p>
+                            <p class="text-[10px] text-slate-500">1,15kg</p>
+                        </div>
+                        <div class="mt-3">
+                            <span class="text-emerald-700 font-bold text-xs block mb-1">Rp 35.000/hr</span>
+                            <button onclick="addToCart('Tenda Ultralight NatureHike 2P', 35000)" class="w-full bg-emerald-600 text-white text-[10px] py-1.5 rounded-lg font-medium">Tambah</button>
+                        </div>
+                    </div>
+
+                    <!-- Kompor -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="w-full h-28 bg-slate-100 rounded-lg overflow-hidden mb-2">
+                                <img src="kompor.jpeg" alt="Kompor Portable" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-800">Kompor Lipat NatureHike</h4>
+                            <p class="text-[10px] text-slate-500">Ringan dan Praktis</p>
+                            <p class="text-[10px] text-slate-500">230 Gram</p>
+                        </div>
+                        <div class="mt-3">
+                            <span class="text-emerald-700 font-bold text-xs block mb-1">Rp 15.000/hr</span>
+                            <button onclick="addToCart('Kompor Lipat NatureHike', 15000)" class="w-full bg-emerald-600 text-white text-[10px] py-1.5 rounded-lg font-medium">Tambah</button>
+                        </div>
+                    </div>
+
+                    <!-- Sleeping Bag -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="w-full h-28 bg-slate-100 rounded-lg overflow-hidden mb-2">
+                                <img src="sb.jpeg" alt="Sleeping Bag Polar" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-800">Eiger - Sleep Sack</h4>
+                            <p class="text-[10px] text-slate-500">Hangat & Nyaman</p>
+                            <p class="text-[10px] text-slate-500">1200 Gram</p>
+                        </div>
+                        <div class="mt-3">
+                            <span class="text-emerald-700 font-bold text-xs block mb-1">Rp 10.000/hr</span>
+                            <button onclick="addToCart('Eiger - Sleep Sack', 10000)" class="w-full bg-emerald-600 text-white text-[10px] py-1.5 rounded-lg font-medium">Tambah</button>
+                        </div>
+                    </div>
+
+                    <!-- Lampu -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="w-full h-28 bg-slate-100 rounded-lg overflow-hidden mb-2">
+                                <img src="lampu.jpeg" alt="Lampu Tenda LED" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-800">Consina Camp Lamp</h4>
+                            <p class="text-[10px] text-slate-500">LED Terang</p>
+                            <p class="text-[10px] text-slate-500">300 Gram</p>
+                        </div>
+                        <div class="mt-3">
+                            <span class="text-emerald-700 font-bold text-xs block mb-1">Rp 8.000/hr</span>
+                            <button onclick="addToCart('Consina Camp Lamp', 8000)" class="w-full bg-emerald-600 text-white text-[10px] py-1.5 rounded-lg font-medium">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: CHECKOUT & PEMESANAN -->
+            <div id="page-checkout" class="p-4 space-y-4 hide">
+                <h3 class="font-bold text-slate-800 text-sm">Keranjang & Sewa Alat</h3>
+                
+                <div id="cart-items" class="space-y-2">
+                    <p class="text-xs text-slate-400 text-center py-6">Keranjang masih kosong. Silakan pilih alat dari Katalog.</p>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 space-y-2">
+                    <h4 class="font-bold text-xs text-slate-700">Jadwal Sewa</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <label class="text-[10px] text-slate-500">Tanggal Ambil</label>
+                            <input type="date" class="w-full border rounded p-1.5 text-xs">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-500">Tanggal Kembali</label>
+                            <input type="date" class="w-full border rounded p-1.5 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 space-y-2">
+                    <h4 class="font-bold text-xs text-slate-700">Metode Pembayaran</h4>
+                    <div class="space-y-1 text-xs">
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg cursor-pointer">
+                            <input type="radio" name="payment" checked>
+                            <span>QRIS / E-Wallet (GoPay, OVO, Dana)</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg cursor-pointer">
+                            <input type="radio" name="payment">
+                            <span>Transfer Bank (BCA / Mandiri)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                    <div class="flex justify-between font-bold text-sm text-emerald-900">
+                        <span>Total Pembayaran:</span>
+                        <span id="cart-total">Rp 0</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutSuccess()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">Konfirmasi Sewa</button>
+            </div>
+
+            <!-- PAGE 4: PROFIL & RIWAYAT -->
+            <div id="page-profil" class="p-4 space-y-4 hide">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold text-lg">
+                        TM
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">Rian Pendaki</h4>
+                        <p class="text-xs text-slate-500">rian.outdoor@gmail.com</p>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded mt-1">Member Silver</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-2">Riwayat Penyewaan</h3>
+                    <div class="space-y-2">
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 text-xs">
+                            <div class="flex justify-between font-bold text-slate-800 mb-1">
+                                <span>Order #TM-8821</span>
+                                <span class="text-amber-600 bg-amber-50 px-2 py-0.5 rounded text-[10px]">Sedang Disewa</span>
+                            </div>
+                            <p class="text-slate-500 text-[11px]">Tenda Dome 4P, Kompor Portable</p>
+                            <p class="text-slate-400 text-[10px] mt-1">12 Nov 2026 - 15 Nov 2026</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 text-xs">
+                            <div class="flex justify-between font-bold text-slate-800 mb-1">
+                                <span>Order #TM-7610</span>
+                                <span class="text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-[10px]">Selesai</span>
+                            </div>
+                            <p class="text-slate-500 text-[11px]">Carrier Consina 60L</p>
+                            <p class="text-slate-400 text-[10px] mt-1">01 Okt 2026 - 03 Okt 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden text-xs">
+                    <a href="#" class="flex items-center justify-between p-3 border-b border-slate-100 hover:bg-slate-50">
+                        <span class="text-slate-700 font-medium"><i class="fa-solid fa-user-pen mr-2 text-emerald-600"></i> Edit Profil</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-3 border-b border-slate-100 hover:bg-slate-50">
+                        <span class="text-slate-700 font-medium"><i class="fa-solid fa-location-dot mr-2 text-emerald-600"></i> Alamat Pengambilan / Toko</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-3 hover:bg-slate-50 text-red-600">
+                        <span class="font-medium"><i class="fa-solid fa-right-from-bracket mr-2"></i> Keluar Akun</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 px-4 flex justify-around items-center z-20 shadow-lg">
+            <button onclick="switchPage('beranda')" id="nav-beranda" class="flex flex-col items-center text-emerald-600">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Beranda</span>
+            </button>
+            <button onclick="switchPage('katalog')" id="nav-katalog" class="flex flex-col items-center text-slate-400">
+                <i class="fa-solid fa-list text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Katalog</span>
+            </button>
+            <button onclick="switchPage('checkout')" id="nav-checkout" class="flex flex-col items-center text-slate-400 relative">
+                <i class="fa-solid fa-cart-shopping text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Checkout</span>
+            </button>
+            <button onclick="switchPage('profil')" id="nav-profil" class="flex flex-col items-center text-slate-400">
+                <i class="fa-solid fa-user text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Profil</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC INTERAKTIF -->
+    <script>
+        let cart = [];
+
+        function switchPage(pageId) {
+            // Sembunyikan semua halaman
+            document.getElementById('page-beranda').classList.add('hide');
+            document.getElementById('page-katalog').classList.add('hide');
+            document.getElementById('page-checkout').classList.add('hide');
+            document.getElementById('page-profil').classList.add('hide');
+
+            // Tampilkan halaman yang dipilih
+            document.getElementById('page-' + pageId).classList.remove('hide');
+
+            // Reset warna icon navbar
+            ['beranda', 'katalog', 'checkout', 'profil'].forEach(p => {
+                let btn = document.getElementById('nav-' + p);
+                btn.classList.remove('text-emerald-600');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Aktifkan warna navbar aktif
+            let activeBtn = document.getElementById('nav-' + pageId);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-emerald-600');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            alert(name + " berhasil ditambahkan ke keranjang sewa!");
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let container = document.getElementById('cart-items');
+            let totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Keranjang masih kosong. Silakan pilih alat dari Katalog.</p>`;
+                totalEl.innerText = "Rp 0";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg text-xs border border-slate-100">
+                        <div>
+                            <p class="font-bold text-slate-800">${item.name}</p>
+                            <p class="text-emerald-700 font-medium">Rp ${item.price.toLocaleString('id-ID')} / hari</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 text-xs px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.innerText = "Rp " + total.toLocaleString('id-ID');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function checkoutSuccess() {
+            if (cart.length === 0) {
+                alert("Keranjang Anda masih kosong!");
+                return;
+            }
+            alert("Pemesanan berhasil dibuat! Silakan lakukan pembayaran sesuai metode yang dipilih.");
+            cart = [];
+            updateCartUI();
+            switchPage('profil');
+        }
+    </script>
+</body>
+</html>
